@@ -59,4 +59,4 @@ Analysis scripts are part of a currently private research repository; contact th
 
 ## Contact
 
-Syota Sasaki (Earthsea Wizard) — forum thread: (link will be added after posting)
+Syota Sasaki (Earthsea Wizard) — forum thread: https://forum.earthdata.nasa.gov/viewtopic.php?t=8137
