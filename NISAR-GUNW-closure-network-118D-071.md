@@ -16,19 +16,19 @@ Companion page for an Earthdata Forum post: a five-acquisition loop-closure QC e
 
 Integer-cycle closure of one triangle containing the flagged pair. The −1-cycle region on the Izu east coast is visible against a zero-cycle background.
 
-![Triangle closure map](closure_20260529_20260610_20260622.png)
+![Triangle closure map](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/isce3-benchmark/closure_20260529_20260610_20260622.png)
 
 ### Pair attribution — 2026-06-10 → 06-22 (distributed granule)
 
 Pixels attributed −1 cycle by the voting solver, concentrated in the water-separated coastal strip.
 
-![Pair attribution 06-10 to 06-22](pair_cycles_20260610_20260622.png)
+![Pair attribution 06-10 to 06-22](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/isce3-benchmark/pair_cycles_20260610_20260622.png)
 
 ### Pair attribution — 2026-05-29 → 07-16 (48-day skip pair)
 
 The same strip attributed +1 cycle, plus two small patches in the northeast of the frame.
 
-![Pair attribution 05-29 to 07-16](pair_cycles_20260529_20260716.png)
+![Pair attribution 05-29 to 07-16](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/isce3-benchmark/pair_cycles_20260529_20260716.png)
 
 ## Input scenes (all P05023)
 
