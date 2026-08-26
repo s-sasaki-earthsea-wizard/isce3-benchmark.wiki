@@ -57,6 +57,31 @@ Distributed GUNW granules used as the production reference:
 
 Analysis scripts are part of a currently private research repository; contact the author (or comment in the forum thread) if you would like the pixel masks, per-triangle closure maps, or the self-processed skip-pair interferograms (these can be published, e.g., via Zenodo, on request).
 
+## Follow-up: connected components and the unwrap log (2026-08-26)
+
+Added in response to the discussion in the forum thread.
+
+In the flagged 2026-06-10 → 06-22 product, every valid pixel of the analysis window carries a **single connected-component label**: all 7,884 closure-flagged pixels and all 1,564,732 other valid pixels are `connectedComponents = 1`, identically in the ASF granule and in the production-equivalent self-run. The inconsistency is therefore internal to one labeled component, not an offset between labeled disconnected islands.
+
+![ASF vs self-run connectedComponents with the flagged region outlined](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/isce3-benchmark/cc_20260610_20260622.png)
+
+The self-run unwrap log is consistent with that partition; bridging was enabled in the runconfig (`bridge_algorithm_enabled: true`, `bridge_radius: 500`) but reports not being applied:
+
+```
+journal (isce3.unwrap.bridge_phase.bridge_unwrapped_phase):
+ -- Bridge algorithm : 1 clusters
+journal (isce3.unwrap.bridge_phase.bridge_unwrapped_phase):
+ -- Bridge algorithm is not applied since all components are connected.
+```
+
+### Data files
+
+- [attributed_cycles_20260610_20260622.tif](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/isce3-benchmark/attributed_cycles_20260610_20260622.tif) — attributed integer cycles for the distributed 12-day pair (GeoTIFF, float32, EPSG:32654, 80 m; 0 = clean, −1 = attributed cycle error, NaN = undecided)
+- [attributed_cycles_20260529_20260716.tif](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/isce3-benchmark/attributed_cycles_20260529_20260716.tif) — same for the 48-day skip pair (+1 cycle regions)
+- [attribution_118D_071.npz](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/isce3-benchmark/attribution_118D_071.npz) — full per-pixel attribution for all 10 pairs: `errors` (pair × y × x), `resolved`/`ambiguous`/`undetermined` masks, `pair_labels`, grid definition (`x`, `y`, `dx`, `dy`, `epsg`), and provenance (input granules, script git SHA, creation time)
+
+The attribution is a closure-consistent sparse hypothesis, not ground truth: per-acquisition constant cycle shifts and spatially constant per-pair offsets span the null space of the closure system and are not observable here. Do not treat NaN (undecided) pixels as clean.
+
 ## Contact
 
 Syota Sasaki (Earthsea Wizard) — forum thread: https://forum.earthdata.nasa.gov/viewtopic.php?t=8137
