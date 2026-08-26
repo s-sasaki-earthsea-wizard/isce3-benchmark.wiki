@@ -61,9 +61,13 @@ Analysis scripts are part of a currently private research repository; contact th
 
 Added in response to the discussion in the forum thread.
 
-In the flagged 2026-06-10 → 06-22 product, every valid pixel of the analysis window carries a **single connected-component label**: all 7,884 closure-flagged pixels and all 1,564,732 other valid pixels are `connectedComponents = 1`, identically in the ASF granule and in the production-equivalent self-run. The inconsistency is therefore internal to one labeled component, not an offset between labeled disconnected islands.
+In the flagged 2026-06-10 → 06-22 product, every valid pixel of the analysis window carries a **single connected-component label** (`connectedComponents` = 1), identically in the ASF granule and in the production-equivalent self-run. The inconsistency is therefore internal to one labeled component, not an offset between labeled disconnected islands.
 
-![ASF vs self-run connectedComponents with the flagged region outlined](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/isce3-benchmark/cc_20260610_20260622.png)
+The composition of that single component explains why there is only one: of its 1,572,616 pixels (ASF granule), **341,816 are zero-filled invalid samples** along the swath edges and over water — subswath digit 0 in the `mask` layer for at least one RSLC, `coherenceMagnitude` NaN, `unwrappedPhase` exactly 0.0. (The self-run splits the same total within 15 px, from small `mask`-layer differences.) In map space the CC = 1 set is contiguous — 1,572,609 of 1,572,616 pixels form one 8-connected blob — with the zero-filled band joining the flagged coastal strip, the northern tip of Izu Oshima (real but low-coherence samples, median ~0.12), and the mainland into one labeled region. This is consistent with the unwrap log reporting a single cluster and skipping the bridge step.
+
+In the figure below: dark = outside the component, teal = CC 1 with valid samples, sand = CC 1 on zero-filled invalid samples, red outline = the closure-flagged −1-cycle region. Note the sand band is not data — it is fill.
+
+![ASF vs self-run connectedComponents split by sample validity, flagged region outlined](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/isce3-benchmark/cc_20260610_20260622.png)
 
 The self-run unwrap log is consistent with that partition; bridging was enabled in the runconfig (`bridge_algorithm_enabled: true`, `bridge_radius: 500`) but reports not being applied:
 
