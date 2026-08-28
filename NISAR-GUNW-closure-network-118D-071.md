@@ -88,6 +88,21 @@ journal (isce3.unwrap.bridge_phase.bridge_unwrapped_phase):
 
 The attribution is a closure-consistent sparse hypothesis, not ground truth: per-acquisition constant cycle shifts and spatially constant per-pair offsets span the null space of the closure system and are not observable here. Do not treat NaN (undecided) pixels as clean.
 
+## Workaround validation (2026-08-28)
+
+In the forum thread, the NISAR team confirmed that the unwrapper did not respect the subswath valid mask before estimating connected components, and suggested a user-side workaround: mask `connectedComponents` with the subswath valid mask, then relabel with standard image-processing tools. Validated here on the flagged granule:
+
+```python
+valid = (mask % 100) // 10 != 0   # reference-RSLC subswath digit
+valid &= mask % 10 != 0           # secondary-RSLC subswath digit
+relabeled, n = scipy.ndimage.label((cc == 1) & valid,
+                                   structure=np.ones((3, 3)))
+```
+
+Result: 388 components (8-connectivity; 4-connectivity gives the same picture). The mainland becomes a 1,219,904 px component, and the coastal strip separates cleanly as its own 8,693 px component — with **98.1 %** (7,731/7,884) of the closure-flagged −1-cycle pixels inside it. The workaround and the closure network delimit the same unwrap-suspect unit.
+
+![Relabeled connected components after masking with the subswath valid mask](https://raw.githubusercontent.com/wiki/s-sasaki-earthsea-wizard/isce3-benchmark/cc_workaround_20260610_20260622.png)
+
 ## Contact
 
 Syota Sasaki (Earthsea Wizard) — forum thread: https://forum.earthdata.nasa.gov/viewtopic.php?t=8137
